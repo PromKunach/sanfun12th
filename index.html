@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Sanfun Camp — Applicant Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="รายชื่อนักเรียน">
+    <header class="brand">
+      <div class="brand-icon"><img id="sanfun-logo" src="imgs/brand-logo.png" alt="" onerror="this.style.display='none'"></div>
+      <div>
+        <div class="brand-name">SANFUN <span>12TH</span></div>
+        <div class="brand-sub">ข้อมูลการรับสมัคร</div>
+      </div>
+      <button class="drawer-close" id="closeDrawer" type="button" aria-label="ปิดรายชื่อ"><i data-lucide="x"></i></button>
+    </header>
+
+    <div class="sidebar-top">
+      <div class="sidebar-heading">
+        <div><div class="eyebrow"></div><h2>รายชื่อนักเรียน</h2></div>
+        <span class="total" id="studentCount"></span>
+      </div>
+
+      <div class="search-wrap">
+        <i data-lucide="search"></i>
+        <input id="search" type="search" placeholder="ค้นหาชื่อนักเรียน..." aria-label="ค้นหานักเรียน" autocomplete="off" enterkeyhint="search">
+      </div>
+
+      <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel">
+        <i data-lucide="sliders-horizontal"></i> ตัวกรอง
+        <span id="filterCount" class="filter-count" hidden></span>
+        <i class="filter-chevron" data-lucide="chevron-down"></i>
+      </button>
+
+      <div id="filterPanel" class="filter-panel" hidden>
+        <label>โรงเรียน<select id="schoolFilter"></select></label>
+        <label>ระดับชั้น<select id="gradeFilter"></select></label>
+        <label>จังหวัด<select id="provinceFilter"></select></label>
+        <button id="resetFilters" class="reset-btn" type="button">ล้างตัวกรองทั้งหมด</button>
+      </div>
+    </div>
+
+    <div id="studentList" class="student-list"></div>
+
+    <footer class="sidebar-footer"><i data-lucide="shield-check"></i> INTERNAL USE ONLY</footer>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="main-header">
+      <button class="menu-button" id="menuButton" type="button" aria-label="เปิดรายชื่อนักเรียน" aria-controls="sidebar">
+        <i data-lucide="menu"></i><span>รายชื่อ</span>
+      </button>
+      <span class="header-name" id="headerName"></span>
+      <span class="header-title"></span>
+      <div class="header-nav">
+        <span id="navPos" class="nav-pos"></span>
+        <button id="prevBtn" type="button" aria-label="คนก่อนหน้า"><i data-lucide="chevron-up"></i></button>
+        <button id="nextBtn" type="button" aria-label="คนถัดไป"><i data-lucide="chevron-down"></i></button>
+      </div>
+    </div>
+    <div id="detail" class="detail"></div>
+  </main>
+
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
